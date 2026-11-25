@@ -95,5 +95,5 @@ graph TD
 ## What I'd Do Next
 
 1. **Streaming Partial Schema Validation**: Future exploration: implement incremental streaming JSON parsing to validate fields as tokens arrive.
-2. **Hybrid Semantic + BM25 Lexical Retrieval**: Future exploration: evaluate combining PostgreSQL full-text search with vector similarity using Reciprocal Rank Fusion.
+2. **Hybrid Semantic + BM25 Lexical Retrieval**: Future exploration: evaluate combining PostgreSQL full-text search with vector similarity using Reciprocal Rank Fusion. Quiddit's retrieval is currently vector-only; the hybrid approach is prototyped and evaluated separately in [rag-memory-starter](https://github.com/qproyect/rag-memory-starter), where it outperforms vector-only and text-only retrieval on a labeled set.
 3. **Automated Red-Teaming Suite**: Future exploration: build an automated test harness to evaluate injection defense boundaries against emerging jailbreak techniques.

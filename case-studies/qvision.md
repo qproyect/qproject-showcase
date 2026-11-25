@@ -10,7 +10,7 @@ Qvision was architected as an edge collection and dataset validation platform (~
 
 ## Constraints
 
-1. **Sensor Synchronization**: Video capture must be paired with continuous IMU telemetry sampled at 100 ms intervals on the mobile device.
+1. **Sensor Synchronization**: Video capture must be paired with continuous IMU telemetry sampled at a 100 Hz target for the accelerometer and gyroscope and 50 Hz for the magnetometer and auxiliary sensors on the mobile device. The native recorder respects each sensor's minimum delay, so these are target rates.
 2. **On-Device Privacy Tripwires**: Face detection and document detection must evaluate incoming frames directly on the device; if a face or document is detected, the app must discard the segment and pause recording.
 3. **Dataset Validation Workflow**: Ingested data requires administrative review, annotation, and retraining for semantic segmentation models.
 
@@ -24,7 +24,7 @@ The following diagram illustrates the mobile edge capture, privacy filtering, an
 graph TD
     subgraph Mobile Edge Capture [React Native App with Kotlin Native Modules]
         Camera[Camera Video Stream] --> VisionCamera[vision-camera recorder]
-        IMU[IMU Sensors: 100 ms Sampling] --> KotlinSensor[Kotlin sensor module]
+        IMU[IMU Sensors: 100 Hz core / 50 Hz aux] --> KotlinSensor[Kotlin sensor module]
 
         VisionCamera --> PrivacyGating{On-Device Privacy Detection}
         KotlinSensor --> PrivacyGating
@@ -54,8 +54,8 @@ graph TD
 ## Key Decisions & Trade-offs
 
 - **React Native App with Kotlin Native Modules**:
-  - *Decision*: Implemented the application shell in React Native using `react-native-vision-camera` for video recording, while building custom Kotlin native modules to handle 100 ms IMU sensor recording, document scanning with ML Kit, file writing, and video playback.
-  - *Trade-off*: Adds maintenance across React Native bridge boundaries, but allows native threading control for consistent 100 ms sensor telemetry while offloading high-performance video recording to dedicated camera tooling.
+  - *Decision*: Implemented the application shell in React Native using `react-native-vision-camera` for video recording, while building custom Kotlin native modules to handle IMU sensor recording (100 Hz target), document scanning with ML Kit, file writing, and video playback.
+  - *Trade-off*: Adds maintenance across React Native bridge boundaries, but allows native threading control for consistent high-rate sensor telemetry while offloading high-performance video recording to dedicated camera tooling.
 - **On-Device Privacy Discard (Fast-TFLite & ML Kit)**:
   - *Decision*: Deployed on-device face detection running with TFLite via `react-native-fast-tflite` and document scanning via ML Kit native module. When a face or document is detected, the current segment is discarded and recording is paused.
   - *Trade-off*: May discard segments that contain usable non-sensitive footage, but prevents footage with faces or documents from progressing to upload.

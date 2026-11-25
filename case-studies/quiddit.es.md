@@ -95,5 +95,5 @@ graph TD
 ## Qué Haría a Continuación
 
 1. **Validación Incremental de Esquemas en Streaming**: Exploración futura: incorporar parsers de JSON en streaming para validar campos mientras se reciben tokens en tiempo real.
-2. **Búsqueda Híbrida Semántica + Léxica (BM25)**: Exploración futura: evaluar la combinación de búsqueda full-text de PostgreSQL con similitud vectorial mediante Reciprocal Rank Fusion.
+2. **Búsqueda Híbrida Semántica + Léxica (BM25)**: Exploración futura: evaluar la combinación de búsqueda full-text de PostgreSQL con similitud vectorial mediante Reciprocal Rank Fusion. La recuperación de Quiddit es hoy solo vectorial; el enfoque híbrido está prototipado y evaluado por separado en [rag-memory-starter](https://github.com/qproyect/rag-memory-starter), donde supera a la búsqueda solo vectorial y solo textual sobre un conjunto etiquetado.
 3. **Suite Automatizada de Red-Teaming**: Exploración futura: crear un entorno de pruebas para verificar las defensas frente a técnicas emergentes de inyección de prompts.
